@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site copy and media live in src/content/* (typed in types.ts) and components only render it — so the future admin dashboard/Supabase tables can replace these modules without touching UI.
+- Media renders through components/site/MediaPlaceholder `Media`: real src if present, otherwise a labelled "صورة مؤقتة" placeholder — never stock images posing as company work.
+- Never draw or recreate the company logo; the header shows a text wordmark until the official file is uploaded.
+- Whole site is Arabic RTL (html lang="ar" dir="rtl"); use logical spacing and dir="ltr" only for Latin names/phones.
+- Projects/clients/stats are never invented; sample projects carry isPlaceholder: true.
