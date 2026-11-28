@@ -41,3 +41,6 @@ use the editor.
 - Keep verified projects separate from portfolio media placeholders; an empty project collection must show the shared media showcase, not fabricated project records.
 - Contact requests open a prefilled official WhatsApp conversation without claiming delivery or persisting visitor data; no backend is needed in this phase.
 - The shared Media renderer handles image, native video and explicitly marked video embeds so future content replacement does not require UI changes.
+
+## Deployment
+- Netlify deploys via netlify.toml (NITRO_PRESET=netlify, publish dist); vite.config.ts is left untouched so the Lovable sandbox keeps its own Cloudflare build — never add a second nitro/netlify plugin.

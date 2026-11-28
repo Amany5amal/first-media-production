@@ -1,0 +1,10 @@
+# Netlify deployment. vite.config.ts stays unchanged: @lovable.dev/vite-tanstack-config
+# already adds Nitro (defaultPreset cloudflare-module); NITRO_PRESET overrides it on Netlify
+# and is ignored inside the Lovable sandbox, so Lovable preview/publish keep working.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NITRO_PRESET = "netlify"
+  NODE_VERSION = "22"
