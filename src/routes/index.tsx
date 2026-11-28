@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { home } from "@/content/home";
 import { services } from "@/content/services";
-import { projects } from "@/content/projects";
+import { MediaShowcase } from "@/components/site/MediaShowcase";
 import { pageMeta } from "@/content/seo";
 import { Media } from "@/components/site/MediaPlaceholder";
-import { ContactCTA, ProjectCard, SectionHeading, ServiceCard } from "@/components/site/Blocks";
+import { ContactCTA, SectionHeading, ServiceCard } from "@/components/site/Blocks";
 
 export const Route = createFileRoute("/")({
   head: () => pageMeta("الرئيسية", home.hero.text),
@@ -29,25 +29,25 @@ function Index() {
             </div>
           </div>
           <div className="grid h-[28rem] grid-cols-2 grid-rows-2 gap-4 md:h-[34rem]">
-            <div className="row-span-2 overflow-hidden rounded-3xl"><Media priority item={{ kind: "image", alt: "صورة رئيسية من فعالية" }} /></div>
-            <div className="overflow-hidden rounded-3xl"><Media item={{ kind: "image", alt: "إعلان خارجي" }} /></div>
-            <div className="overflow-hidden rounded-3xl"><Media item={{ kind: "image", alt: "مؤتمر" }} /></div>
+            <div className="row-span-2 overflow-hidden rounded-3xl"><Media priority item={home.heroMedia[0] ?? { kind: "image", alt: h.title }} /></div>
+            <div className="overflow-hidden rounded-3xl"><Media item={home.heroMedia[1] ?? { kind: "image", alt: h.title }} /></div>
+            <div className="overflow-hidden rounded-3xl"><Media item={home.heroMedia[2] ?? { kind: "image", alt: h.title }} /></div>
           </div>
         </div>
       </section>
 
       <section className="container-site grid gap-10 py-24 md:grid-cols-2">
-        <SectionHeading eyebrow="من نحن" title={home.intro.title} />
+        <SectionHeading eyebrow={home.sections.about} title={home.intro.title} />
         <div>
           <p className="text-lg leading-9 text-muted-foreground">{home.intro.text}</p>
-          <Link to="/about" className="mt-6 inline-block font-semibold text-accent-purple hover:underline">تعرف علينا أكثر</Link>
+          <Link to="/about" className="mt-6 inline-block font-semibold text-accent-purple hover:underline">{home.sections.aboutLink}</Link>
         </div>
       </section>
 
       <section className="bg-secondary py-24">
         <div className="container-site">
-          <SectionHeading eyebrow="خدماتنا" title="ما نقدمه لعملائنا" />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <SectionHeading eyebrow={home.sections.services} title={home.sections.servicesTitle} />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => <ServiceCard key={s.slug} s={s} index={i} />)}
           </div>
         </div>
@@ -55,18 +55,16 @@ function Index() {
 
       <section className="container-site py-24">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading eyebrow="أعمالنا" title="مختارات من مشاريعنا" />
-          <Link to="/projects" className="font-semibold text-accent-purple hover:underline">كل الأعمال</Link>
+          <SectionHeading eyebrow={home.sections.projects} title={home.sections.projectsTitle} />
+          <Link to="/projects" className="font-semibold text-accent-purple hover:underline">{home.sections.projectsLink}</Link>
         </div>
-        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.slice(0, 3).map((p) => <ProjectCard key={p.slug} p={p} />)}
-        </div>
+        <MediaShowcase compact />
       </section>
 
       <section className="border-y border-border py-24">
         <div className="container-site">
-          <SectionHeading eyebrow="لماذا فيرست ميديا" title="شريك يمكنك الاعتماد عليه" />
-          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          <SectionHeading eyebrow={home.sections.why} title={home.sections.whyTitle} />
+          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
             {home.why.map((w, i) => (
               <div key={w.title} className="bg-background p-8">
                 <span className="font-latin text-3xl font-semibold text-accent-purple/70">0{i + 1}</span>

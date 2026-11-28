@@ -1,7 +1,7 @@
 // Content shapes mirror the future admin-managed tables (services, projects, site_settings).
 export type MediaItem =
   | { kind: "image"; src?: string; alt: string }
-  | { kind: "video"; url?: string; title: string };
+  | { kind: "video"; url?: string; title: string; format?: "file" | "embed" };
 
 export interface Service {
   slug: string;
@@ -32,6 +32,8 @@ export interface SiteSettings {
   name: string;
   nameAr: string;
   tagline: string;
-  contact: { phone?: string; email?: string; address?: string; whatsapp?: string };
+  logo: { src: string; alt: string };
+  contact: { phones: { number: string; href: string }[]; whatsapp: string; whatsappNumber: string; email?: string };
+  branches: { name: string; address: string }[];
   social: { label: string; href?: string }[];
 }

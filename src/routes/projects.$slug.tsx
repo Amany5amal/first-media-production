@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { categoryLabel, projects } from "@/content/projects";
+import { categoryLabel, projects, portfolio } from "@/content/projects";
 import { pageMeta } from "@/content/seo";
 import { Media } from "@/components/site/MediaPlaceholder";
 import { ContactCTA } from "@/components/site/Blocks";
@@ -11,12 +11,12 @@ export const Route = createFileRoute("/projects/$slug")({
     return { project };
   },
   head: ({ loaderData }) =>
-    loaderData ? pageMeta(loaderData.project.title, loaderData.project.summary) : { meta: [{ title: "المشروع غير موجود" }, { name: "robots", content: "noindex" }] },
+    loaderData ? pageMeta(loaderData.project.title, loaderData.project.summary) : pageMeta(portfolio.missingTitle, portfolio.missingText),
   component: ProjectPage,
   notFoundComponent: () => (
     <div className="container-site py-32 text-center">
-      <h1 className="text-3xl font-bold">المشروع غير موجود</h1>
-      <Link to="/projects" className="mt-6 inline-block text-accent-purple">العودة إلى الأعمال</Link>
+      <h1 className="text-3xl font-bold">{portfolio.missingTitle}</h1>
+      <Link to="/projects" className="mt-6 inline-block text-accent-purple">{portfolio.back}</Link>
     </div>
   ),
   errorComponent: () => <div className="container-site py-32 text-center">تعذر تحميل المشروع.</div>,
@@ -45,7 +45,7 @@ function ProjectPage() {
           <div className="grid gap-4">
             {p.videos.map((v, i) => (
               <div key={i} className="aspect-video overflow-hidden rounded-2xl">
-                {v.kind === "video" && v.url ? <iframe src={v.url} title={v.title} loading="lazy" allowFullScreen className="h-full w-full" /> : <Media item={v} />}
+                <Media item={v} />
               </div>
             ))}
           </div>

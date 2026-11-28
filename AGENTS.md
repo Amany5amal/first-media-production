@@ -35,3 +35,9 @@ use the editor.
 - Never draw or recreate the company logo; the header shows a text wordmark until the official file is uploaded.
 - Whole site is Arabic RTL (html lang="ar" dir="rtl"); use logical spacing and dir="ltr" only for Latin names/phones.
 - Projects/clients/stats are never invented; sample projects carry isPlaceholder: true.
+
+## Content refinement architecture
+- Keep official identity, phone dial targets and branches in the typed site content module; shared header/footer/contact render that source to prevent conflicting contact data.
+- Keep verified projects separate from portfolio media placeholders; an empty project collection must show the shared media showcase, not fabricated project records.
+- Contact requests open a prefilled official WhatsApp conversation without claiming delivery or persisting visitor data; no backend is needed in this phase.
+- The shared Media renderer handles image, native video and explicitly marked video embeds so future content replacement does not require UI changes.

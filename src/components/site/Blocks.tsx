@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import type { Project, Service } from "@/content/types";
 import { categoryLabel } from "@/content/projects";
+import { Button } from "@/components/ui/button";
 import { home } from "@/content/home";
 import { Media } from "./MediaPlaceholder";
 
@@ -65,9 +66,9 @@ export function ContactCTA() {
             <h2 className="text-3xl font-bold md:text-4xl">{home.cta.title}</h2>
             <p className="mt-3 text-lg text-primary-foreground/70">{home.cta.text}</p>
           </div>
-          <Link to="/contact" className="shrink-0 rounded-full bg-primary-foreground px-7 py-3.5 font-semibold text-navy transition hover:opacity-90">
-            اطلب عرض سعر
-          </Link>
+          <Button asChild className="h-auto shrink-0 rounded-full bg-primary-foreground px-7 py-3.5 text-navy hover:bg-primary-foreground/90"><Link to="/contact" className="shrink-0 rounded-full bg-primary-foreground px-7 py-3.5 font-semibold text-navy transition hover:opacity-90">
+            {home.cta.button}
+          </Link></Button>
         </div>
       </div>
     </section>

@@ -1,31 +1,22 @@
-import type { Project, ProjectCategory } from "./types";
+import type { MediaItem, Project, ProjectCategory } from "./types";
+import { services } from "./services";
 
-export const categories: ProjectCategory[] = [
-  { slug: "openings", label: "افتتاحات" },
-  { slug: "events-conferences", label: "فعاليات ومؤتمرات" },
-  { slug: "outdoor", label: "إعلانات خارجية" },
-  { slug: "brand-activations", label: "فعاليات الشركات" },
-];
-
-// Temporary sample entries (isPlaceholder) — replaced by real projects from the dashboard.
-const make = (n: number, category: string): Project => ({
-  slug: `sample-${n}`,
-  title: `مشروع نموذجي ${n}`,
-  category,
-  summary: "وصف مؤقت للمشروع. سيتم استبداله بالتفاصيل والصور الحقيقية عند رفعها.",
-  isPlaceholder: true,
-  cover: { kind: "image", alt: `غلاف المشروع ${n}` },
-  gallery: [1, 2, 3, 4].map((i) => ({ kind: "image" as const, alt: `صورة ${i}` })),
-  videos: [{ kind: "video", title: "فيديو المشروع" }],
-});
-
-export const projects: Project[] = [
-  make(1, "openings"),
-  make(2, "events-conferences"),
-  make(3, "outdoor"),
-  make(4, "brand-activations"),
-  make(5, "events-conferences"),
-  make(6, "outdoor"),
-];
-
+export const categories: ProjectCategory[] = services.map(({ slug, title }) => ({ slug, label: title }));
+// Only verified company projects belong here; empty until real media is provided.
+export const projects: Project[] = [];
 export const categoryLabel = (slug: string) => categories.find((c) => c.slug === slug)?.label ?? "";
+export const portfolio = {
+  title: "أعمالنا",
+  intro: "ستُضاف صور وفيديوهات أعمال فيرست ميديا للإنتاج قريبًا. المساحات المعروضة حاليًا مؤقتة وليست مشاريع للشركة.",
+  imagesTitle: "معرض الصور",
+  videosTitle: "معرض الفيديوهات",
+  all: "الكل",
+  imagePlaceholders: services.map((s): MediaItem => ({ kind: "image", alt: s.title })),
+  videoPlaceholders: [
+    { kind: "video", title: "الحفلات والفعاليات" },
+    { kind: "video", title: "تصوير الإعلانات" },
+  ] satisfies MediaItem[],
+  missingTitle: "المشروع غير موجود",
+  missingText: "لم يُنشر هذا المشروع. يمكنك العودة إلى صفحة الأعمال.",
+  back: "العودة إلى الأعمال",
+};
